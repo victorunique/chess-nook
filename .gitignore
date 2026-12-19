@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+reports/
+playwright-report/
+test-results/
+.stryker-tmp/
+public/engine/
+src/adapters/engine/engineManifest.generated.ts
+.DS_Store
+*.log

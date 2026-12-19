@@ -1,0 +1,35 @@
+:root {
+  --paper: #FFF8EB;
+  --surface: #FFFDF7;
+  --ink: #30251F;
+  --muted: #705C4B;
+  --pine: #245442;
+  --forest: #193F33;
+  --white: #FFFFFF;
+  --sage: #E2EDDE;
+  --line: #DFD1B9;
+  --edge: #856B52;
+  --light: #F3DCB5;
+  --dark: #AD7954;
+  --ivory: #FFFAE7;
+  --ebony: #352820;
+  --last: #FBD16F;
+  --danger: #993E2C;
+  --blush: #F9E5D9;
+  --mark: #191915;
+  --focus: #123F37;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --radius-action:14px; --radius-panel:24px; --radius-chip:999px;
+  --display: Fraunces, Georgia, serif; --body: Nunito, system-ui, sans-serif;
+  --speed:160ms; --button-min:44px; --max-board:760px; --square-min:36px; --landscape-min:32px;
+}
+@media (prefers-reduced-motion:reduce){:root{--speed:0ms}}
