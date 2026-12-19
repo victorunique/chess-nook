@@ -36,6 +36,14 @@ describe('Chess domain rules (PRD T01-T11 & Perft)', () => {
     const state = replayMoves(STANDARD_INITIAL_FEN, FOOLS_MATE_MOVES);
     expect(state.outcome).toEqual({ reason: 'mate', winner: 'b' });
     expect(state.sanHistory).toEqual(['f3', 'e5', 'g4', 'Qh4#']);
+    expect(state.moveLog[0]).toEqual({
+      san: 'f3', piece: 'p', colour: 'w', from: 'f2', to: 'f3',
+      isCapture: false, castle: null, isCheck: false, isMate: false,
+    });
+    expect(state.moveLog[3]).toEqual({
+      san: 'Qh4#', piece: 'q', colour: 'b', from: 'd8', to: 'h4',
+      isCapture: false, castle: null, isCheck: true, isMate: true,
+    });
     expect(state.inCheck).toBe(true);
   });
 
@@ -55,6 +63,10 @@ describe('Chess domain rules (PRD T01-T11 & Perft)', () => {
     expect(kingside.board['g1']).toEqual({ type: 'k', colour: 'w' });
     expect(kingside.board['f1']).toEqual({ type: 'r', colour: 'w' });
     expect(kingside.sanHistory).toEqual(['O-O']);
+    expect(kingside.moveLog[0]?.castle).toBe('kingside');
+
+    const queenside = replayMoves(PRD_FENS.T05_CASTLING, [{ from: 'e1', to: 'c1' }]);
+    expect(queenside.moveLog[0]?.castle).toBe('queenside');
 
     const attackedTransit = replayMoves(PRD_FENS.T05_CASTLING_F1_ATTACKED, []);
     expect(attackedTransit.legalMoves.some((m) => m.from === 'e1' && m.to === 'g1')).toBe(false);

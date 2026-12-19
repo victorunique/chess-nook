@@ -39,16 +39,30 @@ function HistoryList({ items, loading, onOpen }: {
   );
 }
 
-export function HistoryScreen({ snapshot, controller }: { snapshot: ViewSnapshot; controller: GameController }): ReactElement {
-  const { filter, items, hasMore, loading } = snapshot.history;
+function HistoryHeader({ hasActiveGame, controller }: { hasActiveGame: boolean; controller: GameController }): ReactElement {
   return (
-    <main className="page stack">
-      <div className="spread">
-        <h1>History</h1>
+    <div className="spread">
+      <h1>History</h1>
+      <div className="row">
+        {hasActiveGame && (
+          <button type="button" className="primary" onClick={() => controller.navigate({ name: 'play' })}>
+            <Icon name="left" />Back to Game
+          </button>
+        )}
         <button type="button" className="secondary" onClick={() => controller.openModal({ kind: 'clearData' })}>
           <Icon name="trash" />Clear Game Data
         </button>
       </div>
+    </div>
+  );
+}
+
+export function HistoryScreen({ snapshot, controller }: { snapshot: ViewSnapshot; controller: GameController }): ReactElement {
+  const { filter, items, hasMore, loading } = snapshot.history;
+  const hasActiveGame = Boolean(snapshot.activeGame && snapshot.activePosition);
+  return (
+    <main className="page stack">
+      <HistoryHeader hasActiveGame={hasActiveGame} controller={controller} />
       <p><small>{COPY.privacyNotice}</small></p>
       <div className="filters" role="group" aria-label="Filter games">
         {FILTERS.map((f) => (

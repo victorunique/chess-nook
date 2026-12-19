@@ -303,10 +303,17 @@ legend { font-weight: 700; margin-bottom: 8px; padding: 0; color: var(--ink); }
 
 .moves { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .moves .scroll { overflow: auto; min-height: 0; flex: 1; }
-.ply { display: grid; grid-template-columns: 32px 1fr 1fr; gap: 6px; padding: 3px 0; align-items: center; }
-.ply > * { padding: 4px 8px; border-radius: 8px; }
-.ply i { color: var(--muted); font-size: 14px; }
-.ply .now { background: var(--sage); color: var(--pine); font-weight: 700; }
+.ply { display: grid; grid-template-columns: 26px 1fr 1fr; gap: 4px; padding: 3px 0; align-items: center; font-size: 14px; }
+.ply > * { padding: 4px 6px; border-radius: 8px; }
+.ply i { color: var(--muted); font-size: 13px; padding: 4px 2px; }
+.ply .mv-cell { white-space: nowrap; }
+.ply .mv-piece { color: var(--ink); font-weight: 600; }
+.ply .mv-sep { color: var(--muted); }
+.ply .mv-sq { color: var(--pine); font-weight: 700; }
+.ply .mv-cap { color: var(--danger); font-weight: 700; }
+.ply .mv-promo { color: var(--pine); font-weight: 700; font-size: 13px; }
+.ply .mv-check { color: var(--danger); font-weight: 700; }
+.ply .now { background: var(--sage); }
 
 .tools { display: flex; gap: 8px; }
 .tools > button {

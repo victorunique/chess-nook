@@ -20,6 +20,15 @@ export const PIECE_NAMES: Readonly<Record<PieceType, string>> = Object.freeze({
   p: 'pawn',
 });
 
+export const PIECE_TITLES: Readonly<Record<PieceType, string>> = Object.freeze({
+  k: 'King',
+  q: 'Queen',
+  r: 'Rook',
+  b: 'Bishop',
+  n: 'Knight',
+  p: 'Pawn',
+});
+
 export const PROMOTION_LABELS: Readonly<Record<Promotion, string>> = Object.freeze({
   q: 'Queen',
   r: 'Rook',

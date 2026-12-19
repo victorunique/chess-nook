@@ -131,7 +131,7 @@ export function Modals({ snapshot, controller }: { snapshot: ViewSnapshot; contr
   if (m.kind === 'moves') {
     return (
       <DialogFrame open title="Moves" onClose={() => controller.cancelModal()}>
-        <MoveList sanHistory={snapshot.activePosition?.sanHistory ?? []} />
+        <MoveList moveLog={snapshot.activePosition?.moveLog ?? []} />
       </DialogFrame>
     );
   }

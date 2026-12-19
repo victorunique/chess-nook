@@ -20,6 +20,14 @@ test.describe('Chess Nook E2E', () => {
     // Fool's mate: 1. f3 e5 2. g4 Qh4#
     await page.locator('[data-square="f2"]').click();
     await page.locator('[data-square="f3"]').click();
+
+    // Mid-game Settings -> Back to Game preserves active board
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+    await page.getByRole('button', { name: 'Back to Game' }).first().click();
+    await expect(page.getByRole('grid', { name: 'Chessboard' })).toBeVisible();
+    await expect(page.locator('[data-square="f3"]')).toHaveAttribute('aria-label', /White pawn on f3/);
+
     await page.locator('[data-square="e7"]').click();
     await page.locator('[data-square="e5"]').click();
     await page.locator('[data-square="g2"]').click();
@@ -30,6 +38,11 @@ test.describe('Chess Nook E2E', () => {
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByText('Player 1 wins!')).toBeVisible();
     await expect(page.getByText('0-1')).toBeVisible();
+    const vp = page.viewportSize();
+    if (vp && vp.width > 900) {
+      await expect(page.getByRole('region', { name: 'Move list' })).toContainText('Pawn - f3');
+      await expect(page.getByRole('region', { name: 'Move list' })).toContainText('Queen - h4#');
+    }
 
     // Reloading result route preserves result without double scoring
     await page.reload();

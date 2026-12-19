@@ -41,7 +41,7 @@ export function ReplayScreen({ snapshot, controller }: { snapshot: ViewSnapshot;
           <h3>{formatOutcomeHeadline(game.outcome, game.setup)}</h3>
           <small>Move {cursor} of {game.moves.length}</small>
         </div>
-        <MoveList sanHistory={position.sanHistory} activePly={cursor} />
+        <MoveList moveLog={position.moveLog} activePly={cursor} />
         <ReplayControls cursor={cursor} max={game.moves.length} controller={controller} />
       </aside>
     </main>

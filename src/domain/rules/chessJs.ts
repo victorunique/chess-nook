@@ -3,6 +3,7 @@ import type {
   Colour,
   LegalMove,
   Move,
+  MoveLogEntry,
   Piece,
   PieceType,
   Promotion,
@@ -19,7 +20,7 @@ export interface RulesAdapter {
   legalMoves(): readonly LegalMove[];
   halfMoveClock(): number;
   repetitionKey(): string;
-  applyMove(move: Move): string;
+  applyMove(move: Move): MoveLogEntry;
 }
 
 function toLegalMove(raw: ChessJsMove): LegalMove {
@@ -84,6 +85,26 @@ function findKingSquare(
   return null;
 }
 
+function toMoveLogEntry(applied: ChessJsMove, chess: Chess): MoveLogEntry {
+  const castle: 'kingside' | 'queenside' | null = applied.isKingsideCastle()
+    ? 'kingside'
+    : applied.isQueensideCastle()
+      ? 'queenside'
+      : null;
+  const base = {
+    san: applied.san,
+    piece: applied.piece as PieceType,
+    colour: applied.color as Colour,
+    from: applied.from as Square,
+    to: applied.to as Square,
+    isCapture: applied.isCapture() || applied.isEnPassant(),
+    castle,
+    isCheck: chess.inCheck(),
+    isMate: chess.isCheckmate(),
+  };
+  return applied.promotion ? { ...base, promotion: applied.promotion as Promotion } : base;
+}
+
 export function createRulesAdapter(initialFen: string): RulesAdapter {
   const chess = new Chess(initialFen);
 
@@ -100,7 +121,7 @@ export function createRulesAdapter(initialFen: string): RulesAdapter {
     legalMoves: getLegalMoves,
     halfMoveClock: (): number => Number(chess.fen().split(' ')[4] ?? '0'),
     repetitionKey: (): string => computeRepetitionKey(chess, getLegalMoves()),
-    applyMove(move: Move): string {
+    applyMove(move: Move): MoveLogEntry {
       const matched = findMatchingLegalMove(getLegalMoves(), move);
       if (!matched) {
         throw new Error(`Illegal move: ${move.from}${move.to}${move.promotion ?? ''}`);
@@ -110,7 +131,7 @@ export function createRulesAdapter(initialFen: string): RulesAdapter {
         to: move.to,
         ...(move.promotion ? { promotion: move.promotion } : {}),
       });
-      return applied.san;
+      return toMoveLogEntry(applied, chess);
     },
   };
 }

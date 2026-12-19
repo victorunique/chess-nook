@@ -94,7 +94,7 @@ function PlayRail({ snapshot, controller, game, pos, isResultInspect }: {
         <h2>{turnHeading(game, pos)}</h2>
         <small>{colourName(pos.turn)} · Move {moveNum}{checkNote}</small>
       </div>
-      <MoveList sanHistory={pos.sanHistory} />
+      <MoveList moveLog={pos.moveLog} />
       <PlayTools snapshot={snapshot} controller={controller} game={game} pos={pos} isResultInspect={isResultInspect} />
       {snapshot.hint && <div className="tip" role="status">{snapshot.hint.sentence}</div>}
       {snapshot.statusMessage && (

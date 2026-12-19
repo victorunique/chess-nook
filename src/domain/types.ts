@@ -101,6 +101,19 @@ export type Expected = Readonly<{
   dataVersion: number;
 }>;
 
+export type MoveLogEntry = Readonly<{
+  san: string;
+  piece: PieceType;
+  colour: Colour;
+  from: Square;
+  to: Square;
+  isCapture: boolean;
+  castle: 'kingside' | 'queenside' | null;
+  promotion?: Promotion;
+  isCheck: boolean;
+  isMate: boolean;
+}>;
+
 export type PositionState = Readonly<{
   fen: string;
   turn: Colour;
@@ -109,6 +122,7 @@ export type PositionState = Readonly<{
   board: Readonly<Partial<Record<Square, Piece>>>;
   legalMoves: readonly LegalMove[];
   sanHistory: readonly string[];
+  moveLog: readonly MoveLogEntry[];
   halfMoveClock: number;
   repetitionKey: string;
   repetitionCounts: Readonly<Record<string, number>>;
